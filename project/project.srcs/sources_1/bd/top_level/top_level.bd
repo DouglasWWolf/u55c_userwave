@@ -3260,7 +3260,7 @@
         "variant_info": {
           "userwave.bd": {
             "scoped_diagram": "userwave_inst_0.bd",
-            "design_checksum": "0xCD806653D8FD3F18",
+            "design_checksum": "0xB8CFF0C9D8FD3F18",
             "ref_name": "userwave",
             "ref_subinst_path": "top_level_userwave_0",
             "ref_type": "Block Design",
