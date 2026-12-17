@@ -2433,6 +2433,16 @@
             "left": "15",
             "right": "0"
           },
+          "switch_mask": {
+            "direction": "O",
+            "left": "5",
+            "right": "0"
+          },
+          "manual_switches": {
+            "direction": "O",
+            "left": "5",
+            "right": "0"
+          },
           "disable_ncap": {
             "direction": "O"
           },
@@ -2769,6 +2779,16 @@
           "dac_mask": {
             "direction": "I",
             "left": "15",
+            "right": "0"
+          },
+          "switch_mask": {
+            "direction": "I",
+            "left": "5",
+            "right": "0"
+          },
+          "manual_switches": {
+            "direction": "I",
+            "left": "5",
             "right": "0"
           },
           "row_tick_stb": {
@@ -3633,11 +3653,11 @@
           "clk",
           "uw_pulse/clk",
           "uw_extra_flops/clk",
-          "uw_ctl/clk",
           "liqi_capture/clk",
           "q0_fetcher/clk",
           "q1_fetcher/clk",
           "uw_md_cdc/clk",
+          "uw_ctl/clk",
           "uw_engine/clk"
         ]
       },
@@ -3687,9 +3707,9 @@
         "ports": [
           "resetn",
           "uw_extra_flops/resetn",
-          "uw_ctl/resetn",
           "liqi_capture/resetn",
           "uw_md_cdc/resetn",
+          "uw_ctl/resetn",
           "uw_engine/resetn"
         ]
       },
@@ -3723,6 +3743,12 @@
           "liqi_capture/sample_period_us"
         ]
       },
+      "uw_ctl_manual_switches": {
+        "ports": [
+          "uw_ctl/manual_switches",
+          "uw_engine/manual_switches"
+        ]
+      },
       "uw_ctl_q0_suspend": {
         "ports": [
           "uw_ctl/q0_suspend",
@@ -3751,6 +3777,12 @@
         "ports": [
           "uw_ctl/q1_uwc_provided",
           "q1_fetcher/uwc_provided"
+        ]
+      },
+      "uw_ctl_switch_mask": {
+        "ports": [
+          "uw_ctl/switch_mask",
+          "uw_engine/switch_mask"
         ]
       },
       "uw_ctl_uw_host_addr": {
