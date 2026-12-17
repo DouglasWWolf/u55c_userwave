@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xD8FD3F1839C95EB8",
+      "boundary_crc": "0xAE783E87FE39E57A",
       "device": "xcu55c-fsvh2892-2L-e",
       "gen_directory": "../../../../project.gen/sources_1/bd/userwave",
       "name": "userwave",
@@ -1091,6 +1091,20 @@
       },
       "liqi_sdo": {
         "direction": "I"
+      },
+      "dac_resetn": {
+        "type": "rst",
+        "direction": "O",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_LOW",
+            "value_src": "const_prop"
+          }
+        }
       }
     },
     "components": {
@@ -2456,6 +2470,16 @@
           },
           "liqi_fifo_ovr": {
             "direction": "I"
+          },
+          "dac_resetn": {
+            "type": "rst",
+            "direction": "O",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
           }
         }
       },
@@ -3593,8 +3617,8 @@
           "q0_fetcher/clk",
           "q1_fetcher/clk",
           "uw_md_cdc/clk",
-          "uw_ctl/clk",
-          "uw_engine/clk"
+          "uw_engine/clk",
+          "uw_ctl/clk"
         ]
       },
       "dac_channel_1": {
@@ -3645,14 +3669,20 @@
           "uw_extra_flops/resetn",
           "liqi_capture/resetn",
           "uw_md_cdc/resetn",
-          "uw_ctl/resetn",
-          "uw_engine/resetn"
+          "uw_engine/resetn",
+          "uw_ctl/resetn"
         ]
       },
       "uw_ctl_ctl_command": {
         "ports": [
           "uw_ctl/ctl_command",
           "uw_engine/ctl_command"
+        ]
+      },
+      "uw_ctl_dac_resetn": {
+        "ports": [
+          "uw_ctl/dac_resetn",
+          "dac_resetn"
         ]
       },
       "uw_ctl_disable_ncap": {
@@ -3988,8 +4018,8 @@
       "uw_fetcher_0_q_active": {
         "ports": [
           "q0_fetcher/q_active",
-          "uw_ctl/q0_active",
-          "uw_engine/q0_active"
+          "uw_engine/q0_active",
+          "uw_ctl/q0_active"
         ]
       },
       "uw_fetcher_0_uw_host_free": {
@@ -4007,8 +4037,8 @@
       "uw_fetcher_1_q_active": {
         "ports": [
           "q1_fetcher/q_active",
-          "uw_ctl/q1_active",
-          "uw_engine/q1_active"
+          "uw_engine/q1_active",
+          "uw_ctl/q1_active"
         ]
       },
       "uw_fetcher_1_uw_host_free": {

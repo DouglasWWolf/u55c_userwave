@@ -107,6 +107,9 @@ module uw_ctl # (parameter AW=8)
     input            liqi_fifo_tvalid,
     output reg       liqi_fifo_tready,
 
+    // This drives the resetn pin of the physical DACs
+    output           dac_resetn,
+
     //------------------------------------------------------------------------
 
     //================== This is an AXI4-Lite slave interface ==================
@@ -247,6 +250,11 @@ localparam REG_SWITCH_MASK = 9;
     @field glb_pre_sw 1 5 RW 0 glb_pre_sw                   
 */
 localparam REG_MANUAL_SWITCHES = 10;
+
+/*
+    @register If this is 1, sensor module is generating PA_SYNC
+*/
+localparam REG_PA_SYNC_ALIVE = 11;
 
 /*
     @register Suspend userwave input queue 0, holding it in reset
@@ -424,6 +432,9 @@ reg[31:0] q0_uwc_provided_h, q1_uwc_provided_h;
 // The lower 32-bits of the most recently read md_timestamp.
 reg[31:0] md_timestamp_l;
 
+// When we're in reset, hold the DACs in reset
+assign dac_resetn = resetn;
+
 //==========================================================================
 // This state machine handles AXI4-Lite write requests
 //==========================================================================
@@ -550,6 +561,7 @@ always @(posedge clk) begin
         // ashi_rindex = index of register to be read
         case (ashi_rindx)
 
+            REG_PA_SYNC_ALIVE:      ashi_rdata <= pa_sync_alive;
             REG_CTL_COMMAND:        ashi_rdata <= ctl_command;
             REG_ERRORS:             ashi_rdata <= userwave_errors;
             REG_STATUS:             ashi_rdata <= {
